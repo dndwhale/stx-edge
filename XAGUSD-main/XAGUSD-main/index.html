@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAGUSD Signal Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="panel">
+        <span class="rivet rivet-tl" aria-hidden="true"></span>
+        <span class="rivet rivet-tr" aria-hidden="true"></span>
+        <span class="rivet rivet-bl" aria-hidden="true"></span>
+        <span class="rivet rivet-br" aria-hidden="true"></span>
+
+        <header class="plate">
+            <span class="plate-kicker">SFU / AFU &middot; Trading System</span>
+            <h1>XAGUSD<span class="plate-unit">Signal Calculator</span></h1>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="p1"><span class="label-main">P1</span></label>
+                <input type="number" id="p1" step="0.001" placeholder="58.303" inputmode="decimal">
+            </div>
+            <div class="input-group">
+                <label for="p2"><span class="label-main">P2</span></label>
+                <input type="number" id="p2" step="0.001" placeholder="58.237" inputmode="decimal">
+            </div>
+            <div class="input-group">
+                <span class="label-main label-standalone">Yo'nalish</span>
+                <div class="direction-buttons" role="group" aria-label="Yo'nalish">
+                    <button id="buyBtn" class="dir-btn buy-btn active" onclick="setDirection('BUY')">
+                        <span class="dir-dot"></span>BUY
+                    </button>
+                    <button id="sellBtn" class="dir-btn sell-btn" onclick="setDirection('SELL')">
+                        <span class="dir-dot"></span>SELL
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert-panel" id="alertPanel" role="alert"></div>
+
+            <button class="calculate-btn" onclick="calculate()">Hisoblash</button>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="terminal">
+                <div class="terminal-head">
+                    <span class="terminal-dot"></span>
+                    <span>Signal Readout</span>
+                </div>
+                <div class="signal-box" id="signalBox">
+                    <pre id="signalText"></pre>
+                </div>
+            </div>
+            <button class="copy-btn" onclick="copySignal()">
+                <span id="copyText">Copy</span>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
